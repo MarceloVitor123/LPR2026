@@ -1,0 +1,66 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Exercicio3
+{
+    class Aluno
+    {
+        public string nome;
+        public double matricula, prova1, prova2, trabalho, media;
+
+        public (string nome, double matricula, prova1, prova2, trabalho) dados() //para colocar string e double na mesma classe
+        {
+            return (nome, matricula, prova1, prova2, trabalho);
+        }
+
+    public double Media() //método
+        {
+        double somaPesos = 2.5 + 2.5 + 2;
+        media = (prova1 * 2.5 + prova2 * 2.5 + trabalho * 2) / somaPesos;
+        }
+
+    public double Final() //método
+        {
+        double m = Media(); //atualiza o valor da variável media para o valor do método media
+
+        if(m < 60)
+        {
+            return 0;
+        }
+
+        double ValorFinal = (50 * 2) - m;
+        return ValorFinal > 0 ? ValorFinal : 0;
+        }
+    }
+
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Aluno x = new Aluno(); x.nome = "Marcos"; x.matricula = 67; x.prova1 = 10; x.prova2 = 10;
+            x.trabalho = 10;
+
+            (string n, double m, p1, p2, t) = x.dados(); //n está pegando o nome na classe dados, que no caso é José
+            Console.WriteLine($"O nome do aluno é: {n}"); //retorna o nome do Marcos
+            Console.WriteLine($"O número da matrícula é: {m}"); //retorna a matrícula do Marcos
+            Console.WriteLine($"A nota da primeira prova é: {p1}"); //retorna a nota da primeira prova
+            Console.WriteLine($"A nota da segunda prova é: {p2}"); //retorna a nota da segunda prova
+            Console.WriteLine($"A nota do trabalho é: {t}"); //retorna a nota do trabalho
+
+            double mediaFinal = x.Media();
+            double quantoPrecisa = x.Final();
+
+            if(mediaFinal < 60)
+            {
+                Console.WriteLine($"O(A) aluno(a) {nome} está de final e precisa de {quantoPrecisa}");
+            }
+            else
+            {
+                return 0;
+            }
+        }
+    }
+}
